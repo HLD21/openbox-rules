@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "gooodies.bid",
+        "challenges.cloudflare.com",
+        "cdn.hinet.net",
+        "ofiii.com",
+        "litv.tv",
+        "ptsplus.tv",
+        "eltaott.tv",
+        "myvideo.net.tw",
+        "hop.com.tw",
+        "googlevideo.com",
+        "youtube.com",
+        "youtu.be",
+        "ytimg.com",
+        "ggpht.com",
+        "googleusercontent.com",
+        "skycdp.com",
+        "amagi.tv",
+        "cbsnews.com",
+        "fast.nbcuni.com",
+        "thehlive.com",
+        "ftven.fr",
+        "franceinfo.fr",
+        "sky.com",
+        "tvb.com",
+        "i9.ee"
+      ],
+      "domain": [
+        "fa0c43a43680425aa5f8bd53044e0e94.mediatailor.ap-southeast-1.amazonaws.com",
+        "ofissaifreepc.akamaized.net",
+        "kbro-cds.akamaized.net",
+        "live-1-twm.akamaized.net",
+        "tv.fltvshow.com.tw",
+        "www.dalitv.com.tw",
+        "5cac63a7bf69d.streamlock.net",
+        "prd-vcache.edge-global.akamai.tvb.com",
+        "vs-hls-push-ww-live.akamaized.net",
+        "66e4bbba.wurl.com",
+        "d2e1asnsl7br7b.cloudfront.net",
+        "n24-cdn-live-ybc.ntv.co.jp",
+        "0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com",
+        "freqsyndlin.redbull.com"
+      ]
+    }
+  ]
+}
