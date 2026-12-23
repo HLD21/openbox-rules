@@ -1,9 +1,9 @@
 #!/bin/bash
 # HY2 / UDP 一键优化脚本
 # 作用: 提高 UDP 收发缓冲区(只升不降), 顺带开启 BBR+fq(对 TCP 协议有帮助)
-# 用法: bash hy2-optimize.sh [--restart]
-#   不带参数: 只调系统参数, 现有节点重启后生效
-#   --restart: 调完顺便重启 xboard-node(systemd + Docker), 立刻生效
+# 用法: bash hy2-optimize.sh [--no-restart]
+#   不带参数: 调系统参数 + 自动重启 xboard-node(systemd + Docker), 立刻生效
+#   --no-restart: 只调参数, 不重启节点
 set -e
 
 if [ "$(id -u)" != "0" ]; then
@@ -11,8 +11,8 @@ if [ "$(id -u)" != "0" ]; then
   exit 1
 fi
 
-RESTART=0
-[ "$1" = "--restart" ] && RESTART=1
+RESTART=1
+[ "$1" = "--no-restart" ] && RESTART=0
 
 get_sysctl() { sysctl -n "$1" 2>/dev/null || echo 0; }
 max2() { if [ "$1" -gt "$2" ]; then echo "$1"; else echo "$2"; fi; }
@@ -67,7 +67,7 @@ if [ "$RESTART" = "1" ]; then
   echo "-- 节点 UDP socket 缓冲 --"
   ss -ulnp -m 2>/dev/null | grep -A1 'xboard-node' || echo "(没看到 xboard-node 的 UDP socket)"
 else
-  echo "提示: 现有节点还是旧缓冲, 重启节点后生效; 或重跑并加 --restart"
+  echo "提示: 现有节点还是旧缓冲, 重启节点后生效; 或不带参数重跑本脚本"
 fi
 
 echo "完成。"
