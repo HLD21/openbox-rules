@@ -28,7 +28,9 @@ WMEM_MAX=$(max2 "$(get_sysctl net.core.wmem_max)" 16777216)
 RMEM_DEF=$(max2 "$(get_sysctl net.core.rmem_default)" 1048576)
 WMEM_DEF=$(max2 "$(get_sysctl net.core.wmem_default)" 1048576)
 
-CONF=/etc/sysctl.d/99-hy2-udp-buffer.conf
+# 文件名用 zzz 排序靠后, 避免被其他 99-zz*.conf 覆盖(2号机实测踩过)
+rm -f /etc/sysctl.d/99-hy2-udp-buffer.conf
+CONF=/etc/sysctl.d/99-zzz-hy2-udp-buffer.conf
 cat > "$CONF" <<EOF
 # HY2 UDP buffer tuning (hy2-optimize.sh)
 net.core.rmem_max = $RMEM_MAX
